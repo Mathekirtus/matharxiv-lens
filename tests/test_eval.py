@@ -302,3 +302,23 @@ def test_summary_cli_and_grouped_csv(tmp_path):
 def test_empty_summary_has_headers(tmp_path):
     paths = summarize(tmp_path / "models", tmp_path / "summary")
     assert len(paths) == 3 and all(pd.read_csv(path).empty for path in paths.values())
+
+
+def test_linear_warmup_decay_reaches_zero():
+    import torch
+    from mal.training.train_nn import build_linear_warmup_decay_scheduler, compute_pos_weight
+
+    opt = torch.optim.AdamW([torch.nn.Parameter(torch.zeros(2))], lr=3e-5)
+    sched = build_linear_warmup_decay_scheduler(opt, total_steps=100, warmup_ratio=0.06)
+    lrs = []
+    for _ in range(100):
+        opt.step()
+        sched.step()
+        lrs.append(opt.param_groups[0]["lr"])
+    assert max(lrs) == pytest.approx(3e-5)
+    assert lrs[-1] == 0.0
+
+    y = np.array([[1, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 1]], dtype=np.int32)
+    assert compute_pos_weight(y, mode="unweighted") is None
+    w = compute_pos_weight(y, mode="clip5", clip=5.0)
+    assert w is not None and torch.all(w <= 5.0) and torch.all(w >= 1.0)

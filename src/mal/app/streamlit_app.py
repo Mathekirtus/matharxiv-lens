@@ -175,20 +175,51 @@ def _render_tab_dashboard() -> None:
 
     failure_path = resolve_project_path("outputs/summary/failure_analysis.json")
     if failure_path.exists():
-        st.markdown("#### 失败案例画廊")
+        st.markdown("#### 失败案例画廊与补充审计")
         fa = read_json(failure_path)
         for section_key, section_title in [
-            ("confused_pairs", "相近学科混淆案例"),
-            ("formula_sensitive", "公式 keep vs strip 分歧案例"),
-            ("retrieval_offtopic", "20 篇检索抽查偏题记录"),
+            ("top_confused_pairs", "高频混淆学科对 Top-10"),
+            ("confused_pairs", "相近学科混淆典型论文"),
+            ("formula_sensitive", "公式 keep vs strip 分歧最大论文"),
         ]:
             items = fa.get(section_key, [])
-            if items:
+            if isinstance(items, list) and items:
                 with st.expander(f"{section_title}（{len(items)} 条）", expanded=False):
                     st.dataframe(pd.DataFrame(items), width="stretch", hide_index=True)
 
+        ret_off = fa.get("retrieval_offtopic")
+        if isinstance(ret_off, dict):
+            sc = ret_off.get("scibert", {})
+            tf = ret_off.get("tfidf", {})
+            with st.expander(
+                f"20 篇检索人工抽查偏题候选（SciBERT 跨类 {sc.get('cross_class', 0)} / 同学科低词重叠 {sc.get('same_class_low_overlap', 0)}；"
+                f"TF-IDF 跨类 {tf.get('cross_class', 0)} / 低词重叠 {tf.get('same_class_low_overlap', 0)}）",
+                expanded=False,
+            ):
+                if sc.get("review_candidates"):
+                    st.markdown("**SciBERT 语义检索候选偏题记录**")
+                    st.dataframe(pd.DataFrame(sc["review_candidates"][:25]), width="stretch", hide_index=True)
+                if tf.get("review_candidates"):
+                    st.markdown("**TF-IDF 稀疏检索候选偏题记录**")
+                    st.dataframe(pd.DataFrame(tf["review_candidates"][:25]), width="stretch", hide_index=True)
 
-def _render_tab_topic_map() -> None:
+        extras = []
+        if isinstance(fa.get("faithfulness"), dict) and fa["faithfulness"].get("n", 0) > 0:
+            ft = fa["faithfulness"]
+            extras.append(
+                f"归因忠实度抽查（n={ft['n']}）：删 Top-5 归因词均值降分 **{ft['top5_mean_drop']:.4f}** vs 随机删 5 词 **{ft['random5_mean_drop']:.4f}**"
+            )
+        if isinstance(fa.get("author_overlap"), dict):
+            ao = fa["author_overlap"]
+            extras.append(
+                f"作者重叠统计（Test 与 Train 共享作者占比 **{ao['fraction']*100:.1f}%**）："
+                f"重叠子集 Macro-AP `{ao['overlap'].get('macro_ap', 0):.4f}` vs 无重叠子集 `{ao['no_overlap'].get('macro_ap', 0):.4f}`"
+            )
+        for line in extras:
+            st.info(line)
+
+
+def _render_tab_topic_map(query_xy: tuple[float, float] | None = None, query_label: str = "") -> None:
     st.subheader("Train+Val 数学论文 PCA 二维主题图谱")
     fig_path = resolve_project_path("outputs/figures/fig_topic_map.png")
     if fig_path.exists():
@@ -202,9 +233,9 @@ def _render_tab_topic_map() -> None:
 
         st.markdown("#### 轻量交互散点图（每类抽样 200 篇，≤ 2,400 点）")
         sdf = pd.read_csv(sample_csv)
-        chart = (
+        base = (
             alt.Chart(sdf)
-            .mark_circle(size=24, opacity=0.68)
+            .mark_circle(size=24, opacity=0.65)
             .encode(
                 x=alt.X("pc1:Q", title="PC1"),
                 y=alt.Y("pc2:Q", title="PC2"),
@@ -212,8 +243,19 @@ def _render_tab_topic_map() -> None:
                 tooltip=["arxiv_id", "primary", "year", "title"],
             )
             .interactive()
-            .properties(height=520)
         )
+        if query_xy is not None:
+            qdf = pd.DataFrame(
+                [{"pc1": query_xy[0], "pc2": query_xy[1], "note": f"当前查询论文 ({query_label})"}]
+            )
+            star = (
+                alt.Chart(qdf)
+                .mark_point(shape="star", size=280, filled=True, color="#111111", stroke="#FFFFFF", strokeWidth=1.2)
+                .encode(x="pc1:Q", y="pc2:Q", tooltip=["note"])
+            )
+            chart = (base + star).properties(height=520)
+        else:
+            chart = base.properties(height=520)
         st.altair_chart(chart, width="stretch")
 
 
@@ -331,6 +373,7 @@ def main() -> None:
             }
 
         active_q = st.session_state.get("last_query")
+        last_result = None
         if active_q is not None:
             try:
                 with st.spinner("本地模型分析中..."):
@@ -353,6 +396,7 @@ def main() -> None:
             except Exception as exc:
                 st.error(f"推理执行异常：{exc}")
             else:
+                last_result = result
                 for w in result.get("warnings", []):
                     st.warning(w)
                 if result.get("known_paper"):
@@ -373,7 +417,16 @@ def main() -> None:
         _render_tab_dashboard()
 
     with tab3:
-        _render_tab_topic_map()
+        query_xy = None
+        query_lbl = ""
+        if last_result is not None and selected_index is not None and hasattr(selected_index, "project_2d"):
+            try:
+                q_vec = selected_index.clf.embed([last_result["input"]["raw_text"]])
+                query_xy = selected_index.project_2d(q_vec)
+                query_lbl = last_result["top1_fallback"]
+            except Exception:
+                query_xy = None
+        _render_tab_topic_map(query_xy=query_xy, query_label=query_lbl)
 
 
 if __name__ == "__main__":

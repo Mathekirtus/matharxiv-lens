@@ -33,3 +33,17 @@
 - **数据集规模与体积（R-07）**：`data/processed/papers_v1.parquet` 共 **47,503 篇**（Train 35,503 / Val 6,000 / Test 6,000），文件体积 **25.253 MB**（< 50 MB 上限，直接纳入 Git 跟踪），SHA1 `22b4f71503924bde2f1e77d1a5ef1f99aecc4ea6`。多标签比例 Train 19.0% / Val 18.8% / Test 19.0%；含 LaTeX 比例 Train 54.5% / Val 55.3% / Test 56.3%。
 - **跨界修订控制（D-17 / P0-01）**：在 Train/Val 基础上，对 Test（2024）同步按 `last_version_date > 2024-12-31` 标记 `cross_boundary_revision`，实测跨界修订比例为 Train **18.8%**（6,672 篇）、Val **35.7%**（2,142 篇）、Test **33.7%**（2,020 篇），为 D8 严格无跨界修订敏感性对照提供直接依据。
 - **长度分位数与截断混杂（R-10 / P1-02）**：仅在 Train 测得 SciBERT token 长度 `keep` P50=172 / **P95=384.9**（>384 截断率 5.00%，Val 5.73%），`strip` P50=146 / **P95=294.0**（>384 截断率 0.30%，Val 0.35%），平均 token 膨胀比 1.233x；因此正式锁定 `max_len = 384`，并确认 Exp-4 必做 L2 双侧未截断子集对照。
+
+### D5 Val 损失对照定案（D-08，2026-12-28）
+- 在 `exp2_textcnn_keep`（seed=42）上仅用 Val 对比无加权 BCE 与 `pos_weight=clip5`：
+  - **无加权 BCE**：Val Macro-AP `0.9020`、Micro-F1 **`0.8375`**、Macro-F1 **`0.8394`**、Top-1 主类 **`0.8643`**，平均输出分数 `0.0942`（贴近真实正例先验 ~0.10），Val 阈值区间 `[0.20, 0.48]`，`top1_fallback` 各类预测数标准差 `16.7`（470–522）。
+  - **`pos_weight=clip5`**：Val Macro-AP `0.9027`（+0.0007），但 Micro-F1 `0.8352`（−0.0023）、Macro-F1 `0.8373`（−0.0021）、Top-1 主类 `0.8565`（−0.0078），分数被整体抬高（均值 `0.1369`，阈值区间 `[0.53, 0.85]`），`top1_fallback` 各类标准差增至 `25.1`（462–556）。
+- **结论**：固定 `configs/base_nn.yaml` 中 `pos_weight_mode: unweighted`，全部 Exp-2 与 Exp-3 共用。
+
+### D6–D8 训练吞吐与 Val 代表权重定案（D-12、D-13，2026-12-28）
+- **Exp-2 W2V+TextCNN（6 组）**：Train-only gensim Word2Vec（sg=1, 200d, 10 epochs）约 26–30 秒/组，词表覆盖率 100%；RTX 5070 bf16 训练 4 秒/轮，第 4–5 轮早停，单组总计 ~1.35 分钟，体积 24.3–25.2 MB；Val Macro-AP `keep` `0.9012 / 0.9010 / 0.9027`、`strip` `0.9008 / 0.9006 / 0.9009`。
+- **Exp-3 `SciBertMultiLabel`（6 组，D-12）**：动态 batch padding + bf16 + batch=16 + `max_len=384`；`keep` 预热 10 batch 后稳态吞吐 **76.4–76.9 samples/s**（首轮 485–488 秒，4 轮共 ~33.1 分钟）；`strip` 稳态吞吐 **87.1–108.5 samples/s**（首轮 343–429 秒，4 轮共 24.1–27.0 分钟）；峰值显存 **3,910–3,963 MB**（远低于 8 GB 上限），fp16 完整权重体积 **220.60 MB**；Val Macro-AP `keep` `0.9249 / 0.9241 / 0.9264`、`strip` `0.9259 / 0.9246 / 0.9245`。
+- **Val 固定代表权重（D-13 / P1-11，解封 Test 前完成）**：
+  - Exp-1：`exp1_tfidf_strip_s42_20261228-153044`（Val Macro-AP `0.9032`）
+  - Exp-2：`exp2_textcnn_keep_s7_20261228-155607`（Val Macro-AP `0.9027`）
+  - Exp-3：`exp3_scibert_keep_s7_20261228-173713`（Val Macro-AP `0.9264`）

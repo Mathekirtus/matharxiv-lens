@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-28T18:53:35+08:00",
+  "selection_basis": "val_only_before_test_unseal",
+  "split_sha1": "22b4f71503924bde2f1e77d1a5ef1f99aecc4ea6",
+  "git_commit": "19284f1",
+  "representatives": [
+    {
+      "exp_id": "exp1",
+      "model_type": "tfidf_lr",
+      "text_variant": "strip",
+      "seed": 42,
+      "run_id": "exp1_tfidf_strip_s42_20261228-153044",
+      "val_macro_ap": 0.903214849687421,
+      "val_micro_f1": 0.8353335193971533,
+      "val_macro_f1": 0.8374081999017543,
+      "weights_mb": 23.43851,
+      "selection_rule": "highest_val_macro_ap_before_test_unseal"
+    },
+    {
+      "exp_id": "exp2",
+      "model_type": "textcnn",
+      "text_variant": "keep",
+      "seed": 7,
+      "run_id": "exp2_textcnn_keep_s7_20261228-155607",
+      "val_macro_ap": 0.9027026516654737,
+      "val_micro_f1": 0.8375764471625657,
+      "val_macro_f1": 0.839563229544062,
+      "weights_mb": 25.219143,
+      "selection_rule": "highest_val_macro_ap_before_test_unseal"
+    },
+    {
+      "exp_id": "exp3",
+      "model_type": "scibert",
+      "text_variant": "keep",
+      "seed": 7,
+      "run_id": "exp3_scibert_keep_s7_20261228-173713",
+      "val_macro_ap": 0.9264345056862643,
+      "val_micro_f1": 0.860618846694796,
+      "val_macro_f1": 0.8630151538144365,
+      "weights_mb": 220.59943,
+      "selection_rule": "highest_val_macro_ap_before_test_unseal"
+    }
+  ],
+  "release_artifacts": []
+}
