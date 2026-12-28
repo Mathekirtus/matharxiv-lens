@@ -41,5 +41,31 @@
       "selection_rule": "highest_val_macro_ap_before_test_unseal"
     }
   ],
-  "release_artifacts": []
+  "release_artifacts": [
+    {
+      "filename": "exp3_scibert_best.tar.gz",
+      "sha256": "6af769d92fb2d3c915122d356a84e83490243287daf58bcef360fa84f8b65d6d",
+      "size_mb": 203.107639
+    },
+    {
+      "filename": "exp2_textcnn_best.tar.gz",
+      "sha256": "066f96edeac0c09c7f0aa7c344ad7ce0194037576aa14bc8e174660963ce8dbe",
+      "size_mb": 23.010149
+    },
+    {
+      "filename": "exp1_tfidf_best.tar.gz",
+      "sha256": "32ad373026d05d726681cdb338a955c45049b43c4dd8bc455977d9f9dc0ca6a3",
+      "size_mb": 17.936862
+    },
+    {
+      "filename": "index_scibert_pca256.npz",
+      "sha256": "c50c2df293ac60e5aeb07cde454901da98ded4cb392407e7bbb8613335d22aab",
+      "size_mb": 23.697279
+    },
+    {
+      "filename": "index_tfidf_sparse.npz",
+      "sha256": "b47ad06bb4fe4eb941cdaed0c74faeba657c60878f9cd3ff04b8fee7dd800f06",
+      "size_mb": 36.963656
+    }
+  ]
 }
