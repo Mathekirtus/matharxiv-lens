@@ -1,0 +1,216 @@
+{
+  "created_at": "2026-12-28T15:19:48+08:00",
+  "parquet_sha1": "22b4f71503924bde2f1e77d1a5ef1f99aecc4ea6",
+  "parquet_mb": 25.253,
+  "raw_math_rows": 822815,
+  "after_year_window": 236611,
+  "after_quality_filter": 230713,
+  "after_dedup": 230701,
+  "duplicates_removed": 12,
+  "sample_seed": 2026,
+  "split_counts": {
+    "train": 35503,
+    "val": 6000,
+    "test": 6000
+  },
+  "total_rows": 47503,
+  "multi_label_ratio": {
+    "train": 0.18992761175111963,
+    "val": 0.1875,
+    "test": 0.19016666666666668
+  },
+  "cross_boundary_count": {
+    "train": 6672,
+    "val": 2142,
+    "test": 2020
+  },
+  "cross_boundary_ratio": {
+    "train": 0.18792778075092245,
+    "val": 0.357,
+    "test": 0.33666666666666667
+  },
+  "msc_stripped_ratio": {
+    "train": 0.000253499704250345,
+    "val": 0.0,
+    "test": 0.00016666666666666666
+  },
+  "has_latex_ratio": {
+    "train": 0.545221530574881,
+    "val": 0.5528333333333333,
+    "test": 0.5633333333333334
+  },
+  "pre_sample_train_primary_counts": {
+    "math.AG": 5657,
+    "math.AP": 11607,
+    "math.CO": 9912,
+    "math.DG": 4583,
+    "math.DS": 4498,
+    "math.FA": 3999,
+    "math.GR": 2503,
+    "math.NA": 8455,
+    "math.NT": 6403,
+    "math.OC": 9554,
+    "math.PR": 7324,
+    "math.ST": 3006
+  },
+  "pre_sample_yearly_train_val": {
+    "2020": {
+      "math.AG": 1931,
+      "math.AP": 3920,
+      "math.CO": 3235,
+      "math.DG": 1543,
+      "math.DS": 1513,
+      "math.FA": 1448,
+      "math.GR": 873,
+      "math.NA": 2639,
+      "math.NT": 2151,
+      "math.OC": 3061,
+      "math.PR": 2583,
+      "math.ST": 1101
+    },
+    "2021": {
+      "math.AG": 1855,
+      "math.AP": 3816,
+      "math.CO": 3252,
+      "math.DG": 1499,
+      "math.DS": 1516,
+      "math.FA": 1250,
+      "math.GR": 768,
+      "math.NA": 2989,
+      "math.NT": 2128,
+      "math.OC": 3229,
+      "math.PR": 2406,
+      "math.ST": 985
+    },
+    "2022": {
+      "math.AG": 1871,
+      "math.AP": 3871,
+      "math.CO": 3425,
+      "math.DG": 1541,
+      "math.DS": 1469,
+      "math.FA": 1301,
+      "math.GR": 862,
+      "math.NA": 2827,
+      "math.NT": 2124,
+      "math.OC": 3264,
+      "math.PR": 2335,
+      "math.ST": 920
+    },
+    "2023": {
+      "math.AG": 2015,
+      "math.AP": 4020,
+      "math.CO": 3559,
+      "math.DG": 1621,
+      "math.DS": 1551,
+      "math.FA": 1191,
+      "math.GR": 920,
+      "math.NA": 3153,
+      "math.NT": 2190,
+      "math.OC": 3489,
+      "math.PR": 2420,
+      "math.ST": 964
+    }
+  },
+  "per_split_primary_counts": {
+    "train": {
+      "math.AG": 3000,
+      "math.AP": 3000,
+      "math.CO": 3000,
+      "math.DG": 3000,
+      "math.DS": 3000,
+      "math.FA": 3000,
+      "math.GR": 2503,
+      "math.NA": 3000,
+      "math.NT": 3000,
+      "math.OC": 3000,
+      "math.PR": 3000,
+      "math.ST": 3000
+    },
+    "val": {
+      "math.AG": 500,
+      "math.AP": 500,
+      "math.CO": 500,
+      "math.DG": 500,
+      "math.DS": 500,
+      "math.FA": 500,
+      "math.GR": 500,
+      "math.NA": 500,
+      "math.NT": 500,
+      "math.OC": 500,
+      "math.PR": 500,
+      "math.ST": 500
+    },
+    "test": {
+      "math.AG": 500,
+      "math.AP": 500,
+      "math.CO": 500,
+      "math.DG": 500,
+      "math.DS": 500,
+      "math.FA": 500,
+      "math.GR": 500,
+      "math.NA": 500,
+      "math.NT": 500,
+      "math.OC": 500,
+      "math.PR": 500,
+      "math.ST": 500
+    }
+  },
+  "per_split_positive_counts": {
+    "train": {
+      "math.AG": 3633,
+      "math.AP": 3982,
+      "math.CO": 3956,
+      "math.DG": 3448,
+      "math.DS": 3637,
+      "math.FA": 3397,
+      "math.GR": 2767,
+      "math.NA": 3459,
+      "math.NT": 3706,
+      "math.OC": 3560,
+      "math.PR": 4090,
+      "math.ST": 3217
+    },
+    "val": {
+      "math.AG": 609,
+      "math.AP": 679,
+      "math.CO": 666,
+      "math.DG": 577,
+      "math.DS": 610,
+      "math.FA": 565,
+      "math.GR": 537,
+      "math.NA": 569,
+      "math.NT": 598,
+      "math.OC": 585,
+      "math.PR": 696,
+      "math.ST": 529
+    },
+    "test": {
+      "math.AG": 594,
+      "math.AP": 658,
+      "math.CO": 663,
+      "math.DG": 574,
+      "math.DS": 602,
+      "math.FA": 567,
+      "math.GR": 541,
+      "math.NA": 588,
+      "math.NT": 625,
+      "math.OC": 577,
+      "math.PR": 719,
+      "math.ST": 543
+    }
+  },
+  "year_ranges": {
+    "train": [
+      2020,
+      2022
+    ],
+    "val": [
+      2023,
+      2023
+    ],
+    "test": [
+      2024,
+      2024
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "labels": [
+    "math.AG",
+    "math.AP",
+    "math.CO",
+    "math.DG",
+    "math.DS",
+    "math.FA",
+    "math.GR",
+    "math.NA",
+    "math.NT",
+    "math.OC",
+    "math.PR",
+    "math.ST"
+  ],
+  "zh_names": {
+    "math.AG": "代数几何",
+    "math.AP": "偏微分方程分析",
+    "math.CO": "组合数学",
+    "math.DG": "微分几何",
+    "math.DS": "动力系统",
+    "math.FA": "泛函分析",
+    "math.GR": "群论",
+    "math.NA": "数值分析",
+    "math.NT": "数论",
+    "math.OC": "优化与控制",
+    "math.PR": "概率论",
+    "math.ST": "统计理论"
+  },
+  "aliases": {
+    "cs.NA": "math.NA",
+    "stat.TH": "math.ST"
+  },
+  "excluded": [
+    "math.MP",
+    "math.IT",
+    "math.GM",
+    "math.HO"
+  ],
+  "min_train_primary": 1500,
+  "train_primary_counts": {
+    "math.AG": 5657,
+    "math.AP": 11607,
+    "math.CO": 9912,
+    "math.DG": 4583,
+    "math.DS": 4498,
+    "math.FA": 3999,
+    "math.GR": 2503,
+    "math.NA": 8455,
+    "math.NT": 6403,
+    "math.OC": 9554,
+    "math.PR": 7324,
+    "math.ST": 3006
+  },
+  "dropped_candidates": [],
+  "replacements": [],
+  "selection_basis": "train_only_2020_2022"
+}

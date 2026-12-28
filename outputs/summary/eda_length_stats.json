@@ -1,0 +1,15 @@
+{
+  "train_word_p50": 116.0,
+  "train_word_p95": 236.0,
+  "train_scibert_keep_p50": 172.0,
+  "train_scibert_keep_p95": 384.90000000000146,
+  "train_scibert_keep_p99": 541.0,
+  "train_scibert_strip_p50": 146.0,
+  "train_scibert_strip_p95": 294.0,
+  "train_scibert_strip_p99": 353.0,
+  "train_trunc_rate_keep_384": 0.050023941638734755,
+  "train_trunc_rate_strip_384": 0.0029574965495873587,
+  "val_trunc_rate_keep_384": 0.05733333333333333,
+  "val_trunc_rate_strip_384": 0.0035,
+  "train_keep_to_strip_len_ratio_mean": 1.2334196117348821
+}
