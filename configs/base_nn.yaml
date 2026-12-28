@@ -1,0 +1,17 @@
+# Shared neural training specification (Exp-2 TextCNN & Exp-3 SciBertMultiLabel)
+seeds: [42, 2026, 7]
+loss:
+  type: bce_with_logits
+  # Decided in D5 on Val (unweighted vs pos_weight clip=5), then fixed for Exp-2 & Exp-3 (D-08)
+  pos_weight_mode: unweighted   # options: unweighted | clip5
+  pos_weight_clip: 5.0
+optim:
+  name: adamw
+  weight_decay: 0.01
+early_stop:
+  monitor: val_macro_ap
+  mode: max
+amp: bf16
+grad_clip: 1.0
+num_workers: 0
+deterministic: true

@@ -1,0 +1,6 @@
+- [ ] Closes #
+- [ ] G0 快速门禁通过：`pytest -q -m "not gpu and not data and not slow"`
+- [ ] 本阶段对应门禁（G1 / G2a / G2b / G3a / G3b）通过（附命令输出）
+- [ ] 未改动保护清单（`papers_v1.parquet` / `SPLITS_SHA1.txt` / `interfaces.md` / `test_eval_audit.json`），或已升级版本并记录决策
+- [ ] `git status` 无权重、索引、原始数据、`kaggle.json`
+- [ ] 关键设计变更已追加至 `docs/design-decisions.md`；`CHANGELOG.md` 已更新

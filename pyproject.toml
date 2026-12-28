@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mal"
+version = "0.1.0"
+description = "MathArXiv-Lens: Multi-Label Classification, Attribution, and Similarity Retrieval for arXiv Mathematics Papers"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+  { name = "李健博", email = "ymqxljb@163.com" },
+]
+dependencies = [
+  "torch>=2.1",
+  "transformers>=4.45",
+  "safetensors>=0.4",
+  "numpy>=2.0",
+  "scipy>=1.14",
+  "scikit-learn>=1.5",
+  "pandas>=2.2",
+  "pyarrow>=17.0",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+  "matplotlib>=3.9",
+  "seaborn>=0.13",
+  "streamlit>=1.39",
+]
+
+[project.optional-dependencies]
+w2v = [
+  "gensim>=4.4",
+]
+dev = [
+  "pytest>=8.0",
+  "kaggle",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "gpu: requires CUDA GPU",
+  "data: requires processed dataset papers_v1.parquet",
+  "slow: runs longer than 30 seconds",
+]

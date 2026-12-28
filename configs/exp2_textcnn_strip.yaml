@@ -1,0 +1,26 @@
+base_config: configs/base_nn.yaml
+exp_id: exp2
+model_type: textcnn
+text_variant: strip
+max_len: 256
+vocab:
+  min_count: 3
+  max_size: 80000
+w2v:
+  sg: 1
+  vector_size: 200
+  window: 5
+  min_count: 3
+  epochs: 10
+model:
+  embed_dim: 200
+  kernel_sizes: [3, 4, 5]
+  num_filters: 128
+  dropout: 0.5
+  freeze_embed: false
+training:
+  lr: 1.0e-3
+  batch_size: 64
+  max_epochs: 20
+  patience: 3
+  scheduler: constant

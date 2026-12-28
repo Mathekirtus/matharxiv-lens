@@ -1,0 +1,6 @@
+# Copy this file to configs/paths.yaml and adjust local paths (paths.yaml is gitignored).
+data_root: E:/datasets/arxiv_math
+raw_json: E:/datasets/arxiv_math/raw/arxiv-metadata-oai-snapshot.json
+interim_parquet: E:/datasets/arxiv_math/interim/math_all.parquet
+hf_home: E:/cache/huggingface
+torch_home: E:/cache/torch

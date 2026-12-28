@@ -1,0 +1,82 @@
+# Dataset construction & label freezing configuration (v1.1)
+# Rule (P0-02): Target labels are frozen strictly using Train (2020-2022) only.
+
+aliases:
+  cs.NA: math.NA
+  stat.TH: math.ST
+
+excluded:
+  - math.MP
+  - math.IT
+  - math.GM
+  - math.HO
+
+candidate_labels:
+  - code: math.AG
+    zh: 代数几何
+  - code: math.AP
+    zh: 偏微分方程分析
+  - code: math.CO
+    zh: 组合数学
+  - code: math.DG
+    zh: 微分几何
+  - code: math.DS
+    zh: 动力系统
+  - code: math.FA
+    zh: 泛函分析
+  - code: math.GR
+    zh: 群论
+  - code: math.NA
+    zh: 数值分析
+  - code: math.NT
+    zh: 数论
+  - code: math.OC
+    zh: 优化与控制
+  - code: math.PR
+    zh: 概率论
+  - code: math.ST
+    zh: 统计理论
+
+backup_labels:
+  - code: math.GT
+    zh: 几何拓扑
+  - code: math.RT
+    zh: 表示论
+  - code: math.CA
+    zh: 经典分析与ODE
+  - code: math.QA
+    zh: 量子代数
+
+min_train_primary: 1500
+min_target_classes: 10
+max_target_classes: 12
+
+quality_filter:
+  min_abstract_words: 30
+  exclude_withdrawn: true
+
+splits:
+  train_years: [2020, 2021, 2022]
+  val_years: [2023]
+  test_years: [2024]
+
+cross_boundary:
+  train_cutoff: "2022-12-31"
+  val_cutoff: "2023-12-31"
+
+sampling:
+  seed: 2026
+  max_per_primary:
+    train: 3000
+    val: 500
+    test: 500
+
+outputs:
+  processed_dir: data/processed
+  parquet_name: papers_v1.parquet
+  label_config_name: label_config.json
+  sha1_name: SPLITS_SHA1.txt
+  stats_name: split_stats.json
+  raw_meta_name: raw_snapshot_meta.json
+  duplicates_csv: outputs/summary/duplicates_removed.csv
+  latex_parse_report: outputs/summary/latex_parse_report.json

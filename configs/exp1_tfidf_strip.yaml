@@ -1,0 +1,19 @@
+exp_id: exp1
+model_type: tfidf_lr
+text_variant: strip
+seed: 42
+vectorizer:
+  tokenizer: mal_case_aware
+  lowercase: false
+  ngram_range: [1, 2]
+  min_df: 3
+  max_df: 0.9
+  sublinear_tf: true
+  max_features: 200000
+classifier:
+  type: ovr_logreg
+  solver: liblinear
+  class_weight: balanced
+  max_iter: 1000
+  C_grid: [0.5, 1.0, 2.0, 4.0]
+select_by: val_macro_ap
