@@ -68,6 +68,8 @@ def summarize(models_dir=None, summary_dir=None) -> dict[str, Path]:
     rows, classes = [], []
     for path in sorted(models.glob("*/meta.json")):
         meta = read_json(path)
+        if meta.get("is_smoke") or meta.get("is_ablation_pilot"):
+            continue
         meta.setdefault("run_id", path.parent.name)
         val = _load_split(path.parent, meta, "val")
         test = _load_split(path.parent, meta, "test")

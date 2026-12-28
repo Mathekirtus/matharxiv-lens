@@ -2,6 +2,11 @@
 
 All notable changes to `MathArXiv-Lens` will be documented in this file.
 
+## [v0.9-exp-freeze] - 2026-12-28
+- 完成 D5 Val 损失对照（D-08）：无加权 BCE 全面优于 `pos_weight=clip5`，统一固定 `pos_weight_mode: unweighted`。
+- 完成全部 14 组主实验训练（Exp-1 ×2、Exp-2 W2V+TextCNN ×6、Exp-3 `SciBertMultiLabel` ×6），在 Val 上验通评估、三层 LaTeX 消融、延迟测试与出图全链路（46 项测试全绿）。
+- 解封 Test 前严格按 Val `Macro-AP` 锁定三类唯一代表权重至 `outputs/summary/release_manifest.json`，打标 `v0.9-exp-freeze` 准备执行唯一一次审计评估。
+
 ## [v0.1-mvp] - 2026-12-28
 - 合入 Codex 评估套件（`mal.evaluation`）与三类分类器协议/实现（`mal.models`）。
 - 实现 Exp-1 大小写感知 TF-IDF（`lowercase=False`）训练脚本、线性归因（经 `span_map` 精准回映射原文）、统一推理契约（P0-03 单调 `decide` + P1-07/08 三层保大小写缓存）与 Streamlit MVP。
