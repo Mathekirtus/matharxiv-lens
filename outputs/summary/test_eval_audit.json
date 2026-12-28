@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-12-28T19:17:51+08:00",
+  "run_ids": [
+    "exp1_tfidf_keep_s42_20261228-152911",
+    "exp1_tfidf_strip_s42_20261228-153044",
+    "exp2_textcnn_keep_s2026_20261228-155311",
+    "exp2_textcnn_keep_s42_20261228-155015",
+    "exp2_textcnn_keep_s7_20261228-155607",
+    "exp2_textcnn_strip_s2026_20261228-155438",
+    "exp2_textcnn_strip_s42_20261228-155142",
+    "exp2_textcnn_strip_s7_20261228-155735",
+    "exp3_scibert_keep_s2026_20261228-170404",
+    "exp3_scibert_keep_s42_20261228-163046",
+    "exp3_scibert_keep_s7_20261228-173713",
+    "exp3_scibert_strip_s2026_20261228-182902",
+    "exp3_scibert_strip_s42_20261228-180420",
+    "exp3_scibert_strip_s7_20261228-185314"
+  ],
+  "git_commit": "d5ca7d1",
+  "git_tags": [
+    "v0.9-exp-freeze"
+  ],
+  "split_sha1": "22b4f71503924bde2f1e77d1a5ef1f99aecc4ea6",
+  "artifacts": {
+    "E:\\Various_Project\\matharxiv-lens\\outputs\\summary\\experiments_summary.csv": "83ee89fc2bad46fb808bcd627bedf1c526a7ebdd8d6029c5b4d276a955a75574",
+    "E:\\Various_Project\\matharxiv-lens\\outputs\\summary\\experiments_summary_agg.csv": "8812f633a98c728138decd78215eb7e55188a909da01a430f21b283aa29fcbff",
+    "E:\\Various_Project\\matharxiv-lens\\outputs\\summary\\per_class_metrics.csv": "7578c009b9a3de657037efe0fe5a8ac212af161280c8555dec376c2e2b5e6d81",
+    "E:\\Various_Project\\matharxiv-lens\\outputs\\summary\\latex_ablation_paired.csv": "d41b941e89104adac62a136e82eb8d1013f01d65ffbab8c6671bd6327d4c0afc",
+    "E:\\Various_Project\\matharxiv-lens\\outputs\\summary\\latex_ablation_details.json": "34fb7a9324a111401a15bfb738fb452a1a15875e52306202c2d803e93f3dd041"
+  }
+}
