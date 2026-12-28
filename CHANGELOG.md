@@ -2,6 +2,12 @@
 
 All notable changes to `MathArXiv-Lens` will be documented in this file.
 
+## [d11-app / Release-RC] - 2026-12-28
+- 执行 `v0.9-exp-freeze` 后唯一一次 Test 审计评估（落盘防覆盖锁 `test_eval_audit.json`）与 9 张 D8 分类/三层消融/敏感性图表。
+- 合入 Codex 双检索与固定序列遮挡模块（`codex/retrieval-occlusion`）及阶段 5–6 脚本（`codex/stage5-scripts`），全量 79 项测试全绿。
+- 构建轻量线上索引 `index_scibert_pca256.npz`（23.70 MB，Label P@5=0.9435）与 `index_tfidf_sparse.npz`（36.96 MB，Label P@5=0.8188），完成 6 基线评测、20 篇检索抽查、10 篇演示样例、50 篇 GPU 归因忠实度（Top-5 降分 0.1354 vs 随机 0.0024）与作者重叠审计。
+- 实测固定序列遮挡延迟（SciBERT GPU 698 ms / CPU 4.7 s），通过完整 3-Tab Streamlit `AppTest` 验收，完成 `ARCHITECTURE.md`、`README.md` 与本地 Release 候选项 SHA256 演练。
+
 ## [v0.9-exp-freeze] - 2026-12-28
 - 完成 D5 Val 损失对照（D-08）：无加权 BCE 全面优于 `pos_weight=clip5`，统一固定 `pos_weight_mode: unweighted`。
 - 完成全部 14 组主实验训练（Exp-1 ×2、Exp-2 W2V+TextCNN ×6、Exp-3 `SciBertMultiLabel` ×6），在 Val 上验通评估、三层 LaTeX 消融、延迟测试与出图全链路（46 项测试全绿）。

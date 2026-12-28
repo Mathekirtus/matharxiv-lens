@@ -1,0 +1,26 @@
+{
+  "scibert_cuda": {
+    "median_ms": 698.0,
+    "mean_ms": 732.2,
+    "n_samples": 5,
+    "sample_highlights": 40
+  },
+  "scibert_cpu": {
+    "median_ms": 4705.6,
+    "mean_ms": 4138.1,
+    "n_samples": 2,
+    "sample_highlights": 40
+  },
+  "textcnn_cuda": {
+    "median_ms": 6.5,
+    "mean_ms": 20.8,
+    "n_samples": 5,
+    "sample_highlights": 40
+  },
+  "textcnn_cpu": {
+    "median_ms": 25.4,
+    "mean_ms": 24.5,
+    "n_samples": 5,
+    "sample_highlights": 40
+  }
+}

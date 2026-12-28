@@ -56,13 +56,11 @@ def _run_explainer(clf: Any, raw_text: str, label_idx: int, *, top_k: int = 40) 
     model_type = str(clf.meta.get("model_type", ""))
     if model_type == "tfidf_lr":
         return explain_linear(clf, raw_text, label_idx, top_k=top_k)
-    # Neural occlusion explainer (imported lazily so MVP works before occlusion.py exists)
-    try:
+    if model_type in ("scibert", "textcnn"):
         from mal.explain.occlusion import explain_occlusion
 
         return explain_occlusion(clf, raw_text, label_idx, top_k=top_k)
-    except ImportError:
-        return []
+    return []
 
 
 def _check_truncated(clf: Any, clean_text_str: str) -> bool:
