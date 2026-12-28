@@ -1,0 +1,13 @@
+arxiv_id,first_date,split,categories_raw,text_sha1,dup_reason
+2102.05435,2021-02-10,train,math.CO cs.DM,fa810d659122b0444a519a237b5d9d6f9f2fa92e,text_sha1
+2102.07891,2021-02-15,train,math.PR math.AP,6662fc7bef6b875f71c5be21d77a4008fccb457f,text_sha1
+2111.06576,2021-11-12,train,math.QA,6297c6b669946968aac3eaab042adfc887d51cb9,text_sha1
+2208.02481,2022-08-04,train,cs.IT cs.AI cs.LG math.IT,2d4d5cd24209307c3b5d1f05a16a8f7007d321cc,text_sha1
+2301.11197,2023-01-26,val,cs.LG math.ST stat.AP stat.ME stat.TH,a88cef7e43dd4475da7d26a3fba40d13688d78c4,text_sha1
+2303.14748,2023-03-26,val,math.NA cs.NA,212efb0245cf377e006540fbb94364ec0728c7f5,text_sha1
+2305.05910,2023-05-10,val,math.NA cs.NA,d00b5f83839edfa370d900263684ff117365f903,text_sha1
+2311.13757,2023-11-23,val,math.PR,802287c32bfdabb1448f344f11479c6be4d11418,text_sha1
+2405.10330,2024-05-07,test,math.RT math.RA,42efae708e26fc03f6636dcc00b8f1d303080c42,text_sha1
+2407.03338,2024-05-16,test,math.NA cs.NA,58dbcf2e08cfe1b5b26c7f12e670e3f28c093813,text_sha1
+2407.16911,2024-07-24,test,cs.CG math.AG,0b06c8e5f4a6539f6649996abafb1669a7e75cfd,text_sha1
+2407.17943,2024-07-25,test,hep-th gr-qc math-ph math.MP,487dbca12d855e2018e949cea32592b38bc1f3f8,text_sha1

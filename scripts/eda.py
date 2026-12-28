@@ -22,11 +22,15 @@ from mal.utils import read_json, write_json
 
 
 def _configure_matplotlib() -> None:
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
-    plt.rcParams["axes.unicode_minus"] = False
-    plt.rcParams["figure.dpi"] = 160
-    sns.set_theme(style="whitegrid", font="DejaVu Sans")
-    plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei", "DejaVu Sans"]
+    sns.set_theme(
+        style="whitegrid",
+        rc={
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Microsoft YaHei", "SimHei", "SimSun", "DejaVu Sans"],
+            "axes.unicode_minus": False,
+            "figure.dpi": 160,
+        },
+    )
 
 
 def main() -> int:

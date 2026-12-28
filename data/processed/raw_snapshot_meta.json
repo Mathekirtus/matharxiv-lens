@@ -1,0 +1,14 @@
+{
+  "source": "Kaggle Cornell-University/arxiv",
+  "license": "CC0 1.0 Public Domain (metadata only)",
+  "file_name": "arxiv-metadata-oai-snapshot.json",
+  "file_bytes": 5847912248,
+  "file_gb": 5.4463,
+  "sha256": "a12eddb3f32a4785840825ab3303ca486ba9d37aa51ea0d74e320b0f8737b8ef",
+  "recorded_at": "2026-12-28T15:19:09+08:00",
+  "kaggle_ref": "Cornell-University/arxiv",
+  "current_version_number": 318,
+  "last_updated": "2026-12-26T20:12:37.263Z",
+  "license_name": "CC0: Public Domain",
+  "total_bytes_reported": 5847912248
+}

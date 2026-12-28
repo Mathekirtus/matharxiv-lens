@@ -1,0 +1,10 @@
+{
+  "total_lines": 3318391,
+  "math_kept": 822815,
+  "parse_errors": 0,
+  "missing_date": 0,
+  "elapsed_sec": 52.71,
+  "interim_parquet_bytes": 422048089,
+  "raw_snapshot_sha256": "a12eddb3f32a4785840825ab3303ca486ba9d37aa51ea0d74e320b0f8737b8ef",
+  "recorded_at": "2026-12-28T15:19:09+08:00"
+}

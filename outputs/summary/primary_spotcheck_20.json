@@ -1,0 +1,182 @@
+[
+  {
+    "arxiv_id": "2001.00117",
+    "categories_raw": "nucl-th math-ph math.MP quant-ph",
+    "first_cat": "nucl-th",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "Non-relativistic expansion of Dirac equation with spherical scalar and vector potentials by reconstituted Foldy-Wouthuysen transformation"
+  },
+  {
+    "arxiv_id": "2001.00152",
+    "categories_raw": "math.ST stat.TH",
+    "first_cat": "math.ST",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "On the Improved Rates of Convergence for Mat\\'ern-type Kernel Ridge Regression, with Application to Calibration of Computer Models"
+  },
+  {
+    "arxiv_id": "2001.00156",
+    "categories_raw": "math.OA math.CT math.RA",
+    "first_cat": "math.OA",
+    "first_date": "2020-01-01",
+    "last_version_date": "2022-08-09",
+    "version_count": 4,
+    "title": "C*-algebras from partial isometric representations of LCM semigroups"
+  },
+  {
+    "arxiv_id": "2001.00157",
+    "categories_raw": "math.DG math.AP math.GT",
+    "first_cat": "math.DG",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-09-08",
+    "version_count": 2,
+    "title": "An inequality for length and volume in the complex projective plane"
+  },
+  {
+    "arxiv_id": "2001.00158",
+    "categories_raw": "cs.IT math.CO math.IT",
+    "first_cat": "cs.IT",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "An infinite family of linear codes supporting 4-designs"
+  },
+  {
+    "arxiv_id": "2001.00167",
+    "categories_raw": "math-ph math.MP nlin.SI",
+    "first_cat": "math-ph",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "Equivalence groupoid and enhanced group classification of a class of generalized Kawahara equations"
+  },
+  {
+    "arxiv_id": "2001.00169",
+    "categories_raw": "math.NA cs.NA",
+    "first_cat": "math.NA",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "A fully discrete local discontinuous Galerkin method with the generalized numerical flux to solve the tempered fractional reaction-diffusion"
+  },
+  {
+    "arxiv_id": "2001.00171",
+    "categories_raw": "math-ph math.MP",
+    "first_cat": "math-ph",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-03-29",
+    "version_count": 2,
+    "title": "Asymptotics of the Largest Eigenvalue Distribution of the Laguerre Unitary Ensemble"
+  },
+  {
+    "arxiv_id": "2001.00176",
+    "categories_raw": "math.AT math.GT math.KT",
+    "first_cat": "math.AT",
+    "first_date": "2020-01-01",
+    "last_version_date": "2021-12-05",
+    "version_count": 2,
+    "title": "Cut and paste invariants of manifolds via algebraic K-theory"
+  },
+  {
+    "arxiv_id": "2001.00178",
+    "categories_raw": "math.NA cs.NA",
+    "first_cat": "math.NA",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-12-16",
+    "version_count": 2,
+    "title": "Isogeometric Residual Minimization (iGRM) for Non-Stationary Stokes and Navier-Stokes Problems"
+  },
+  {
+    "arxiv_id": "2001.00185",
+    "categories_raw": "math.MG cs.IT math.IT math.NT",
+    "first_cat": "math.MG",
+    "first_date": "2020-01-01",
+    "last_version_date": "2023-10-06",
+    "version_count": 5,
+    "title": "New upper bounds for spherical codes and packings"
+  },
+  {
+    "arxiv_id": "2001.00192",
+    "categories_raw": "q-bio.NC cs.IT math.IT",
+    "first_cat": "q-bio.NC",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "A Quantized Representation of Probability in the Brain"
+  },
+  {
+    "arxiv_id": "2001.00193",
+    "categories_raw": "math.RT math.CO math.RA",
+    "first_cat": "math.RT",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "Perverse Equivalences and Dg-stable Combinatorics"
+  },
+  {
+    "arxiv_id": "2001.00202",
+    "categories_raw": "math.DG math.AG",
+    "first_cat": "math.DG",
+    "first_date": "2020-01-01",
+    "last_version_date": "2022-08-13",
+    "version_count": 3,
+    "title": "Decomposition of Lagrangian classes on K3 surfaces"
+  },
+  {
+    "arxiv_id": "2001.00207",
+    "categories_raw": "cs.IT eess.SP math.IT",
+    "first_cat": "cs.IT",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "Spectrum Intelligent Radio: Technology, Development, and Future Trends"
+  },
+  {
+    "arxiv_id": "2001.00210",
+    "categories_raw": "math.NT cs.CR",
+    "first_cat": "math.NT",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-01-01",
+    "version_count": 1,
+    "title": "Isogenies of certain abelian varieties over finite fields with p-ranks zero"
+  },
+  {
+    "arxiv_id": "2001.00213",
+    "categories_raw": "math.CO math.GR math.MG",
+    "first_cat": "math.CO",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-07-15",
+    "version_count": 3,
+    "title": "Isometries between finite groups"
+  },
+  {
+    "arxiv_id": "2001.00218",
+    "categories_raw": "cs.LG cs.DS math.OC stat.ML",
+    "first_cat": "cs.LG",
+    "first_date": "2020-01-01",
+    "last_version_date": "2020-02-22",
+    "version_count": 3,
+    "title": "Lossless Compression of Deep Neural Networks"
+  },
+  {
+    "arxiv_id": "2001.00220",
+    "categories_raw": "math.PR math.AT math.ST stat.TH",
+    "first_cat": "math.PR",
+    "first_date": "2020-01-01",
+    "last_version_date": "2024-02-15",
+    "version_count": 3,
+    "title": "On the Limits of Topological Data Analysis for Statistical Inference"
+  },
+  {
+    "arxiv_id": "2001.00223",
+    "categories_raw": "math.FA math.GN",
+    "first_cat": "math.FA",
+    "first_date": "2020-01-01",
+    "last_version_date": "2021-11-06",
+    "version_count": 2,
+    "title": "Density-Like and Generalized Density Ideals"
+  }
+]

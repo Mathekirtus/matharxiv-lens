@@ -25,3 +25,11 @@
 ---
 
 ## 实测回填记录（施工期间追加）
+
+### D1–D2 数据冻结实测回填（2026-12-28）
+- **环境依赖（R-04）**：克隆 `E:\conda\envs\matharxiv_proj`（Python 3.11.18、`torch 2.11.0+cu128`、RTX 5070 Laptop 8 GB + bf16 验通）；`gensim 4.4.0` 经 `--dry-run` 验证**未降级** `numpy 2.4.6` / `scipy 1.17.1`，正式启用 **Plan A（gensim Word2Vec）**；`transformers 5.27.1`、`streamlit 1.69.0`、`pyarrow 26.0.1`、`allenai/scibert_scivocab_uncased` Fast Tokenizer（vocab=31,090）均已在 D1 验通。
+- **原始快照锁定（P1-10）**：Kaggle `Cornell-University/arxiv` v318（更新于 `2026-12-26`，CC0 1.0），`arxiv-metadata-oai-snapshot.json` 大小 **5,847,912,248 字节（5.4463 GB）**，SHA256 `a12eddb3f32a4785840825ab3303ca486ba9d37aa51ea0d74e320b0f8737b8ef`；流式过滤 3,318,391 行耗时 52.71 秒，零解析错误、零缺日期，保留 822,815 篇数学相关论文；20 篇抽查（`outputs/summary/primary_spotcheck_20.json`）确认 `categories` 首项为主类。
+- **仅按 Train 冻结标签（D-03 / P0-02）**：2020–2022 Train 上全部 12 个候选分支均超过 `min_train_primary = 1500`（最少 `math.GR = 2,503`，最多 `math.AP = 11,607`），无需替换，12 类按字典序冻结至 `data/processed/label_config.json`。
+- **数据集规模与体积（R-07）**：`data/processed/papers_v1.parquet` 共 **47,503 篇**（Train 35,503 / Val 6,000 / Test 6,000），文件体积 **25.253 MB**（< 50 MB 上限，直接纳入 Git 跟踪），SHA1 `22b4f71503924bde2f1e77d1a5ef1f99aecc4ea6`。多标签比例 Train 19.0% / Val 18.8% / Test 19.0%；含 LaTeX 比例 Train 54.5% / Val 55.3% / Test 56.3%。
+- **跨界修订控制（D-17 / P0-01）**：在 Train/Val 基础上，对 Test（2024）同步按 `last_version_date > 2024-12-31` 标记 `cross_boundary_revision`，实测跨界修订比例为 Train **18.8%**（6,672 篇）、Val **35.7%**（2,142 篇）、Test **33.7%**（2,020 篇），为 D8 严格无跨界修订敏感性对照提供直接依据。
+- **长度分位数与截断混杂（R-10 / P1-02）**：仅在 Train 测得 SciBERT token 长度 `keep` P50=172 / **P95=384.9**（>384 截断率 5.00%，Val 5.73%），`strip` P50=146 / **P95=294.0**（>384 截断率 0.30%，Val 0.35%），平均 token 膨胀比 1.233x；因此正式锁定 `max_len = 384`，并确认 Exp-4 必做 L2 双侧未截断子集对照。
