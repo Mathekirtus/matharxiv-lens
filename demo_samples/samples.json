@@ -1,0 +1,191 @@
+[
+  {
+    "id": "01",
+    "category_tag": "单学科典型",
+    "arxiv_id": "2401.09669",
+    "title": "Half-space intersection properties for minimal hypersurfaces",
+    "abstract": "We prove ``half-space\" intersection properties in three settings: the hemisphere, half-geodesic balls in space forms, and certain subsets of Gaussian space. For instance, any two embedded minimal hypersurfaces in the sphere must intersect in every closed hemisphere. Two approaches are developed: one using classifications of stable minimal hypersurfaces, and the second using conformal change and comparison geometry for $\\alpha$-Bakry-\\'{E}mery-Ricci curvature. Our methods yield the analogous intersection properties for free boundary minimal hypersurfaces in space form balls, even when the interior or boundary curvature may be negative. Finally, Colding and Minicozzi recently showed that any two embedded shrinkers of dimension $n$ must intersect in a large enough Euclidean ball of radius $R(n)$. We show that $R(n) \\leq 2 \\sqrt{n}$.",
+    "year": 2024,
+    "primary": "math.DG",
+    "labels": [
+      "math.DG"
+    ],
+    "latex_count": 4,
+    "url": "https://arxiv.org/abs/2401.09669",
+    "true_primary": "math.DG",
+    "predicted_by_rep": [
+      "math.DG"
+    ]
+  },
+  {
+    "id": "02",
+    "category_tag": "单学科典型",
+    "arxiv_id": "2404.09142",
+    "title": "Controlling the False Discovery Rate in Subspace Selection",
+    "abstract": "Controlling the false discovery rate (FDR) is a popular approach to multiple testing, variable selection, and related problems of simultaneous inference. In many contemporary applications, models are not specified by discrete variables, which necessitates a broadening of the scope of the FDR control paradigm. Motivated by the ubiquity of low-rank models for high-dimensional matrices, we present methods for subspace selection in principal components analysis that provide control on a geometric analog of FDR that is adapted to subspace selection. Our methods crucially rely on recently-developed tools from random matrix theory, in particular on a characterization of the limiting behavior of eigenvectors and the gaps between successive eigenvalues of large random matrices. Our procedure is parameter-free, and we show that it provides FDR control in subspace selection for common noise models considered in the literature. We demonstrate the utility of our algorithm with numerical experiments on synthetic data and on problems arising in single-cell RNA sequencing and hyperspectral imaging.",
+    "year": 2024,
+    "primary": "math.ST",
+    "labels": [
+      "math.ST"
+    ],
+    "latex_count": 0,
+    "url": "https://arxiv.org/abs/2404.09142",
+    "true_primary": "math.ST",
+    "predicted_by_rep": [
+      "math.ST"
+    ]
+  },
+  {
+    "id": "03",
+    "category_tag": "单学科典型",
+    "arxiv_id": "2405.12020",
+    "title": "Equivariantly normal varieties",
+    "abstract": "The notion of equivariant normality was introduced recently in the setting of actions of finite group schemes on varieties in positive characteristics. The present paper investigates this notion for actions of (possibly non-smooth) algebraic groups, as well as the companion notion of equivariant regularity that remedies the non-existence of equivariant desingularizations. In particular, we show that every surface equipped with a rational action of an algebraic group $G$ admits a projective $G$-regular model. When $G$ is finite and linearly reductive, we obtain a finiteness result for $G$-normal varieties having a prescribed categorical quotient, and a canonical bundle formula analogous to the Hurwitz formula. We also get an equivariant Riemann--Roch formula for projective $G$-normal curves, where $G$ is finite and diagonalizable.",
+    "year": 2024,
+    "primary": "math.AG",
+    "labels": [
+      "math.AG"
+    ],
+    "latex_count": 6,
+    "url": "https://arxiv.org/abs/2405.12020",
+    "true_primary": "math.AG",
+    "predicted_by_rep": [
+      "math.AG"
+    ]
+  },
+  {
+    "id": "04",
+    "category_tag": "跨学科",
+    "arxiv_id": "2403.07862",
+    "title": "Low coordinate degree algorithms I: Universality of computational thresholds for hypothesis testing",
+    "abstract": "We study when low coordinate degree functions (LCDF) -- linear combinations of functions depending on small subsets of entries of a vector -- can hypothesis test between high-dimensional probability measures. These functions are a generalization, proposed in Hopkins' 2018 thesis but seldom studied since, of low degree polynomials (LDP), a class widely used in recent literature as a proxy for all efficient algorithms for tasks in statistics and optimization. Instead of the orthogonal polynomial decompositions used in LDP calculations, our analysis of LCDF is based on the Efron-Stein or ANOVA decomposition, making it much more broadly applicable. By way of illustration, we prove channel universality for the success of LCDF in testing for the presence of sufficiently \"dilute\" random signals through noisy channels: the efficacy of LCDF depends on the channel only through the scalar Fisher information for a class of channels including nearly arbitrary additive i.i.d. noise and nearly arbitrary exponential families. As applications, we extend lower bounds against LDP for spiked matrix and tensor models under additive Gaussian noise to lower bounds against LCDF under general noisy channels. We also give a simple and unified treatment of the effect of censoring models by erasing observations at random and of quantizing models by taking the sign of the observations. These results are the first computational lower bounds against any large class of algorithms for all of these models when the channel is not one of a few special cases, and thereby give the first substantial evidence for the universality of several statistical-to-computational gaps.",
+    "year": 2024,
+    "primary": "math.ST",
+    "labels": [
+      "math.ST",
+      "math.PR"
+    ],
+    "latex_count": 0,
+    "url": "https://arxiv.org/abs/2403.07862",
+    "true_primary": "math.ST",
+    "predicted_by_rep": [
+      "math.PR",
+      "math.ST"
+    ]
+  },
+  {
+    "id": "05",
+    "category_tag": "跨学科",
+    "arxiv_id": "2411.13392",
+    "title": "Classification of real hyperplane singularities by real log canonical thresholds",
+    "abstract": "The log canonical threshold (lct) is a fundamental invariant in birational geometry, essential for understanding the complexity of singularities in algebraic varieties. Its real counterpart, the real log canonical threshold (rlct), also known as the learning coefficient, has become increasingly relevant in statistics and machine learning, where it plays a critical role in model selection and error estimation for singular statistical models. In this paper, we investigate the rlct and its multiplicity for real (not necessarily reduced) hyperplane arrangements. We derive explicit combinatorial formulas for these invariants, generalizing earlier results that were limited to specific examples. Moreover, we provide a general algebraic theory for real log canonical thresholds, and present a SageMath implementation for efficiently computing the rlct and its multiplicity in the case or real hyperplane arrangements. Applications to examples are given, illustrating how the formulas can also be used to analyze the asymptotic behavior of high-dimensional volume integrals.",
+    "year": 2024,
+    "primary": "math.AG",
+    "labels": [
+      "math.AG",
+      "math.ST"
+    ],
+    "latex_count": 0,
+    "url": "https://arxiv.org/abs/2411.13392",
+    "true_primary": "math.AG",
+    "predicted_by_rep": [
+      "math.AG",
+      "math.ST"
+    ]
+  },
+  {
+    "id": "06",
+    "category_tag": "跨学科",
+    "arxiv_id": "2411.12163",
+    "title": "Duality for $p$-adic geometric pro-\\'etale cohomology",
+    "abstract": "We prove that $p$-adic geometric pro-\\'etale cohomology of smooth partially proper rigid analytic varieties over $p$-adic fields seen in the category of Topological Vector Spaces satisfies a Poincar\\'e duality as we have conjectured. This duality descends, via fully-faithfulness results of Colmez-Nizio{\\l}, from a Poincar\\'e duality for solid quasi-coherent sheaves on the Fargues-Fontaine curve representing this cohomology. The latter duality is proved by passing, via comparison theorems, to analogous sheaves representing syntomic cohomology and then reducing to Poincar\\'e duality for ${\\mathbf B}^+_{\\rm st}$-twisted Hyodo-Kato and filtered $\\mathbf{B}^+_{\\rm dr}$-cohomologies that, in turn, reduce to Serre duality for smooth Stein varieties -- a classical result.",
+    "year": 2024,
+    "primary": "math.AG",
+    "labels": [
+      "math.AG",
+      "math.NT"
+    ],
+    "latex_count": 4,
+    "url": "https://arxiv.org/abs/2411.12163",
+    "true_primary": "math.AG",
+    "predicted_by_rep": [
+      "math.AG",
+      "math.NT"
+    ]
+  },
+  {
+    "id": "07",
+    "category_tag": "易错",
+    "arxiv_id": "2401.18074",
+    "title": "Homologically area-minimizing surfaces mod $v$ have at worst codimension 2 singular sets asymptotically",
+    "abstract": "De Lellis and coauthors have proved a sharp regularity theorem for area-minimizing currents in finite coefficient homology. They prove that area-minimizing mod $v$ currents are smooth outside of a singular set of codimension at least $1.$ Classical examples like triple junctions demonstrate that their result is sharp. Surprisingly, even though their regularity theorem cannot be improved for any fixed $v$, if one instead fixes the homology class, then $v$ asymptotically one can always achieve more regularity. For any integral homology class $[\\Sigma]$ on any Riemannian manifold, we show that for $v$ large, any area-minimizing mod $v$ current in $[\\Sigma\\mod v]$ must be an integral current, thus having a singular set of codimension at least $2$ in general and of codimension at least $7$ in the hypersurface case. Similar results are obtained for Plateau problems in Euclidean space. Our work is inspired by Morgan's work and based on De Lellis' and coauthors' work.",
+    "year": 2024,
+    "primary": "math.DG",
+    "labels": [
+      "math.DG"
+    ],
+    "latex_count": 10,
+    "url": "https://arxiv.org/abs/2401.18074",
+    "true_primary": "math.DG",
+    "predicted_by_rep": [
+      "math.AP",
+      "math.DG"
+    ]
+  },
+  {
+    "id": "08",
+    "category_tag": "易错",
+    "arxiv_id": "2409.03314",
+    "title": "Monotonicity Formulas for Capillary Surfaces",
+    "abstract": "In this paper, we establish monotonicity formulas for capillary surfaces in the half-space $\\mathbb{R}^3_+$ and in the unit ball $\\mathbb{B}^3$ and extend the result of Volkmann (Comm. Anal. Geom.24(2016), no.1, 195~221. \\href{https://doi.org/10.4310/CAG.2016.v24.n1.a7}{https://doi.org/10.4310/CAG.2016.v24.n1.a7}) for surfaces with free boundary. As applications, we obtain Li-Yau-type inequalities for the Willmore energy of capillary surfaces, and extend Fraser-Schoen's optimal area estimate for minimal free boundary surfaces in $\\mathbb{B}^3$ (Adv. Math.226(2011), no.5, 4011~4030. \\href{https://doi.org/10.1016/j.aim.2010.11.007}{https://doi.org/10.1016/j.aim.2010.11.007}) to the capillary setting, which is different to another optimal area estimate proved by Brendle (Ann. Fac. Sci. Toulouse Math. (6)32(2023), no.1, 179~201. \\href{https://doi.org/10.5802/afst.1734}{https://doi.org/10.5802/afst.1734}).",
+    "year": 2024,
+    "primary": "math.DG",
+    "labels": [
+      "math.DG"
+    ],
+    "latex_count": 3,
+    "url": "https://arxiv.org/abs/2409.03314",
+    "true_primary": "math.DG",
+    "predicted_by_rep": [
+      "math.AP",
+      "math.DG"
+    ]
+  },
+  {
+    "id": "09",
+    "category_tag": "公式密集",
+    "arxiv_id": "2410.16966",
+    "title": "The isomorphism problem for analytic discs with self-crossings on the boundary",
+    "abstract": "Suppose $V$ is the unit disc $\\mathbb{D}$ embedded in the $d$-dimensional unit ball $\\mathbb{B}_d$ and attached to the unit sphere. Consider the space $\\mathcal{H}_V$, the restriction of the Drury-Arveson space to the variety $V$, and its multiplier algebra $\\mathcal{M}_V = \\operatorname{Mult}(\\mathcal{H}_V)$. The isomorphism problem is the following: Is $V_1 \\cong V_2$ equivalent to $\\mathcal{M}_{V_1} \\cong \\mathcal{M}_{V_2}$? A theorem of Alpay, Putinar and Vinnikov states that for $V$ without self-crossings on the boundary $\\mathcal{M}_V$ is the space of bounded analytic functions on $V$. We consider what happens when there are self-crossings on the boundary and prove that if $\\mathcal{M}_{V_1} \\cong \\mathcal{M}_{V_2}$ algebraically, then $V_1$ and $V_2$ must have the same self-crossings up to a unit disc automorphism. We prove that an isomorphism between $\\mathcal{M}_{V_1}$ and $\\mathcal{M}_{V_2}$ can only be given by a composition with a map from $V_1$ to $V_2$. In the case of a single simple self-crossing we show that there are only two possible candidates for this map and find these candidates. Finally, we provide a continuum of $V$'s with the same self-crossing pattern such that their multiplier algebras are all mutually non-isomorphic.",
+    "year": 2024,
+    "primary": "math.FA",
+    "labels": [
+      "math.FA"
+    ],
+    "latex_count": 20,
+    "url": "https://arxiv.org/abs/2410.16966",
+    "true_primary": "math.FA",
+    "predicted_by_rep": [
+      "math.AG"
+    ]
+  },
+  {
+    "id": "10",
+    "category_tag": "无公式",
+    "arxiv_id": "2402.07717",
+    "title": "Computationally efficient reductions between some statistical models",
+    "abstract": "We study the problem of approximately transforming a sample from a source statistical model to a sample from a target statistical model without knowing the parameters of the source model, and construct several computationally efficient such reductions between canonical statistical experiments. In particular, we provide computationally efficient procedures that approximately reduce uniform, Erlang, and Laplace location models to general target families. We illustrate our methodology by establishing nonasymptotic reductions between some canonical high-dimensional problems, spanning mixtures of experts, phase retrieval, and signal denoising. Notably, the reductions are structure-preserving and can accommodate missing data. We also point to a possible application in transforming one differentially private mechanism to another.",
+    "year": 2024,
+    "primary": "math.ST",
+    "labels": [
+      "math.ST",
+      "math.PR"
+    ],
+    "latex_count": 0,
+    "url": "https://arxiv.org/abs/2402.07717",
+    "true_primary": "math.ST",
+    "predicted_by_rep": [
+      "math.ST"
+    ]
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "k": 5,
+  "n_library": 41503,
+  "n_queries": 6000,
+  "index_sizes_mb": {
+    "scibert_pca256": 23.697279,
+    "tfidf_sparse": 36.963656
+  },
+  "baselines": [
+    {
+      "name": "Random",
+      "label_p_at_k": 0.11903333333333334,
+      "primary_p_at_k": 0.08123333333333334
+    },
+    {
+      "name": "Sparse TF-IDF",
+      "label_p_at_k": 0.8188333333333333,
+      "primary_p_at_k": 0.7354
+    },
+    {
+      "name": "TF-IDF + SVD(256)",
+      "label_p_at_k": 0.7908999999999999,
+      "primary_p_at_k": 0.7125666666666668
+    },
+    {
+      "name": "TextCNN",
+      "label_p_at_k": 0.9177,
+      "primary_p_at_k": 0.8343666666666666
+    },
+    {
+      "name": "SciBERT (768d)",
+      "label_p_at_k": 0.9418666666666667,
+      "primary_p_at_k": 0.8488
+    },
+    {
+      "name": "SciBERT + PCA(256, fp16)",
+      "label_p_at_k": 0.9435333333333334,
+      "primary_p_at_k": 0.8479333333333332
+    }
+  ]
+}
