@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from html import escape
 from typing import Any
 
 import altair as alt
@@ -20,7 +21,7 @@ def render_prediction_summary(result: dict[str, Any], zh_names: dict[str, str] |
 
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("#### 超阈值多标签预测（`predicted`）")
+        st.markdown("#### 超阈值预测")
         if predicted:
             badges = " &nbsp; ".join(
                 f"`{format_label(lbl, zh_names)}` ({scores[lbl]:.3f})" for lbl in predicted
@@ -30,7 +31,7 @@ def render_prediction_summary(result: dict[str, Any], zh_names: dict[str, str] |
             st.warning(EMPTY_PRED_HINT.format(top1=format_label(top1, zh_names)))
 
     with col2:
-        st.markdown("#### 最高分学科（`top1_fallback`，辅助参考）")
+        st.markdown("#### 最高分学科")
         st.info(f"**{format_label(top1, zh_names)}** · 模型置信分数 `{scores[top1]:.3f}`")
 
 
@@ -50,47 +51,60 @@ def render_score_chart(result: dict[str, Any], zh_names: dict[str, str] | None =
                 "status": "超阈值预测" if lbl in predicted_set else "未达阈值",
             }
         )
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows).sort_values(["score", "label"], ascending=[False, True])
+    y = alt.Y(
+        "display:N", sort=df["display"].tolist(), title=None,
+        axis=alt.Axis(labelLimit=230, labelOverlap=False),
+    )
+    scale = alt.Scale(domain=[0, 1], nice=False)
+    axis = alt.Axis(title="模型置信分数（未经概率校准）", tickCount=5)
 
     bars = (
         alt.Chart(df)
         .mark_bar(cornerRadiusEnd=3)
         .encode(
-            x=alt.X("score:Q", scale=alt.Scale(domain=[0, 1]), title="模型置信分数（非校准概率）"),
-            y=alt.Y("display:N", sort=df["display"].tolist(), title=None),
+            x=alt.X("score:Q", scale=scale, axis=axis),
+            y=y,
             color=alt.Color(
                 "status:N",
                 scale=alt.Scale(domain=["超阈值预测", "未达阈值"], range=["#E45756", "#4C78A8"]),
-                legend=alt.Legend(title="判定状态"),
+                legend=alt.Legend(title=None, orient="bottom"),
             ),
-            tooltip=["display", alt.Tooltip("score:Q", format=".4f"), alt.Tooltip("threshold:Q", format=".2f"), alt.Tooltip("margin:Q", format="+.4f")],
+            tooltip=[
+                alt.Tooltip("display:N", title="学科"),
+                alt.Tooltip("score:Q", title="分数", format=".4f"),
+                alt.Tooltip("threshold:Q", title="阈值", format=".4f"),
+                alt.Tooltip("margin:Q", title="分数与阈值之差", format="+.4f"),
+            ],
         )
     )
     ticks = (
         alt.Chart(df)
-        .mark_tick(color="#111111", thickness=2.5, size=18)
+        .mark_tick(orient="vertical", color="#111111", opacity=1, thickness=2.5, size=21)
         .encode(
-            x="threshold:Q",
-            y=alt.Y("display:N", sort=df["display"].tolist()),
-            tooltip=[alt.Tooltip("threshold:Q", title="当前阈值", format=".2f")],
+            x=alt.X("threshold:Q", scale=scale, axis=axis),
+            y=y,
+            tooltip=[alt.Tooltip("threshold:Q", title="当前阈值", format=".4f")],
         )
     )
-    chart = (bars + ticks).properties(height=max(260, 28 * len(df)))
+    chart = (bars + ticks).resolve_scale(x="shared", y="shared").properties(height=36 * len(df))
+    st.caption("各学科按置信分数降序排列，黑色竖线为平移后的判定阈值。")
     st.altair_chart(chart, width="stretch")
 
 
-def render_attribution_section(result: dict[str, Any], zh_names: dict[str, str] | None = None) -> None:
+def render_attribution_section(
+    result: dict[str, Any], zh_names: dict[str, str] | None = None, *, enabled: bool = True
+) -> None:
     """Render XSS-safe original-text attribution highlights + Top-10 positive tokens + LaTeX preview."""
     raw_text = result["input"]["raw_text"]
     highlights = result["highlights"]
     explain_lbl = result.get("explain_label", result["top1_fallback"])
 
-    st.markdown(f"#### 原文词级归因高亮（目标解释学科：`{format_label(explain_lbl, zh_names)}`）")
-    st.caption("红色表示正贡献、蓝色表示负贡献，颜色深浅与 |weight| 成正比；位置经 `CleanResult.span_map` 严格回映射至原文。")
-
+    if enabled:
+        st.markdown(f"#### 原文词级归因 · {format_label(explain_lbl, zh_names)}")
     if highlights:
-        html_str = render_highlighted_html(raw_text, highlights)
-        st.markdown(html_str, unsafe_allow_html=True)
+        st.caption("红色表示正贡献，蓝色表示负贡献。颜色越深，归因权重的绝对值越大。")
+        st.html(render_highlighted_html(raw_text, highlights))
 
         pos_items = sorted(
             [h for h in highlights if float(h["weight"]) > 0],
@@ -102,11 +116,11 @@ def render_attribution_section(result: dict[str, Any], zh_names: dict[str, str] 
             )
             with st.expander("查看 Top-10 正贡献原文片段", expanded=False):
                 st.dataframe(top_df, width="stretch", hide_index=True)
-    else:
-        st.info("当前模型暂未生成词级归因高亮。")
+    elif enabled:
+        st.info("本次未找到可高亮的原文片段。")
 
     with st.expander("LaTeX 渲染预览（仅展示原文，不影响模型推理）", expanded=False):
-        st.markdown(raw_text)
+        st.markdown(escape(raw_text, quote=False), unsafe_allow_html=False)
 
 
 def render_similar_papers(similar: list[dict[str, Any]]) -> None:

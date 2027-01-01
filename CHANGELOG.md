@@ -4,7 +4,7 @@ All notable changes to `MathArXiv-Lens` will be documented in this file.
 
 ## [d11-app / Release-RC] - 2026-12-28
 - 执行 `v0.9-exp-freeze` 后唯一一次 Test 审计评估（落盘防覆盖锁 `test_eval_audit.json`）与 9 张 D8 分类/三层消融/敏感性图表。
-- 合入 Codex 双检索与固定序列遮挡模块（`codex/retrieval-occlusion`）及阶段 5–6 脚本（`codex/stage5-scripts`），全量 79 项测试全绿。
+- 集成语义与关键词检索、固定序列遮挡归因及阶段 5–6 脚本，79 项测试全部通过。
 - 构建轻量线上索引 `index_scibert_pca256.npz`（23.70 MB，Label P@5=0.9435）与 `index_tfidf_sparse.npz`（36.96 MB，Label P@5=0.8188），完成 6 基线评测、20 篇检索抽查、10 篇演示样例、50 篇 GPU 归因忠实度（Top-5 降分 0.1354 vs 随机 0.0024）与作者重叠审计。
 - 实测固定序列遮挡延迟（SciBERT GPU 698 ms / CPU 4.7 s），通过完整 3-Tab Streamlit `AppTest` 验收，完成 `ARCHITECTURE.md`、`README.md` 与本地 Release 候选项 SHA256 演练。
 
@@ -14,7 +14,7 @@ All notable changes to `MathArXiv-Lens` will be documented in this file.
 - 解封 Test 前严格按 Val `Macro-AP` 锁定三类唯一代表权重至 `outputs/summary/release_manifest.json`，打标 `v0.9-exp-freeze` 准备执行唯一一次审计评估。
 
 ## [v0.1-mvp] - 2026-12-28
-- 合入 Codex 评估套件（`mal.evaluation`）与三类分类器协议/实现（`mal.models`）。
+- 集成评估套件（`mal.evaluation`）与三类分类器协议/实现（`mal.models`）。
 - 实现 Exp-1 大小写感知 TF-IDF（`lowercase=False`）训练脚本、线性归因（经 `span_map` 精准回映射原文）、统一推理契约（P0-03 单调 `decide` + P1-07/08 三层保大小写缓存）与 Streamlit MVP。
 - 完成 Exp-1 训练：Val Macro-AP `keep=0.9031`（25.65 MB）、`strip=0.9032`（23.44 MB），单篇端到端耗时 11.6 ms，45 项测试与 Streamlit `AppTest` 全绿。
 
