@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 APP_TITLE = "MathArXiv-Lens · arXiv 数学论文多学科自动分类与相似检索"
-APP_SUBTITLE = "基于本地自然语言处理与科学领域预训练微调模型（课程教学演示）"
+APP_SUBTITLE = "本地分类、词级归因与相似论文检索（课程教学演示）"
 
 COMPLIANCE_NOTICE = (
     "**本地模型与口径声明**：所有分类预测、原文归因与相似检索均由本机训练/微调模型完成，"
@@ -11,7 +11,9 @@ COMPLIANCE_NOTICE = (
     "「超阈值预测」允许输出为空以保证阈值滑块单调性，「最高分学科」仅作辅助参考。"
 )
 
-EMPTY_PRED_HINT = "当前所有学科分数均未达到判定阈值；最接近的参考学科（最高分学科）为：{top1}。"
+EMPTY_PRED_HINT = "未达到任何学科的判定阈值，最接近的学科为 {top1}。"
+
+RELEASE_HINT = "请按 README 的 Release 说明运行 `python scripts/download_release.py --repo <owner/repo> --tag <tag>`。"
 
 TAB_NAMES = ["📄 单篇分析", "📊 实验对比看板", "🗺️ 学科主题图谱"]
 
