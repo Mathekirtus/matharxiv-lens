@@ -351,17 +351,28 @@ def _plot_speed_vs_score(runs_df: pd.DataFrame, split: str, out_path: Path) -> N
 
     fig, ax = plt.subplots(figsize=(8.8, 5.0))
     palette = ["#4C78A8", "#F58518", "#54A24B", "#E45756", "#B279A2"]
+    offsets = {
+        "tfidf_lr (CPU)": (10, -24),
+        "textcnn (GPU)": (8, 14),
+        "textcnn (CPU)": (12, -4),
+        "scibert (GPU)": (10, -16),
+        "scibert (CPU)": (-118, -22),
+    }
     for i, (name, ms, ap, mb) in enumerate(points):
         size = max(120.0, mb * 4.5)
         ax.scatter([ms], [ap], s=size, alpha=0.78, color=palette[i % len(palette)], edgecolors="black", linewidth=0.8)
+        dx, dy = offsets.get(name, (8, 6))
         ax.annotate(
             f"{name}\n{ms:.1f} ms | {mb:.1f} MB | AP={ap:.4f}",
             (ms, ap),
             textcoords="offset points",
-            xytext=(8, 6),
-            fontsize=8.5,
+            xytext=(dx, dy),
+            fontsize=8.2,
+            bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.75),
         )
     ax.set_xscale("log")
+    ax.set_xlim(0.75, 110.0)
+    ax.set_ylim(0.896, 0.931)
     ax.set_xlabel("单篇推理延迟中位数 (ms，对数刻度)")
     ax.set_ylabel(f"{split.upper()} Macro-AP")
     ax.set_title("速度–体积–精度权衡（气泡大小 = 磁盘权重体积 MB）")

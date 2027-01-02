@@ -19,3 +19,10 @@ __pycache__/
 .streamlit/secrets.toml
 .DS_Store
 Thumbs.db
+# Local personal study/defense notes & teleprompter scripts (kept locally only)
+/docs/study_guide.md
+/docs/study_guide.typ
+/docs/MathArXiv-Lens_学习与答辩指导.pdf
+/docs/video_script.md
+/docs/video_script_teleprompter.typ
+/docs/MathArXiv-Lens_视频口播逐字稿.pdf
