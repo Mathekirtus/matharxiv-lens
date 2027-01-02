@@ -113,7 +113,6 @@ python scripts/download_release.py --stage-local
 - 冻结接口契约（v1.0）：[docs/interfaces.md](docs/interfaces.md)
 - 需求与合规标准：[docs/requirements.md](docs/requirements.md)
 - 设计决策与实测回填日志：[docs/design-decisions.md](docs/design-decisions.md)
-- 完整 14 天规划书（v1.1）：[docs/总项目规划书_MathArXiv-Lens.md](docs/总项目规划书_MathArXiv-Lens.md)
 - 变更日志：[CHANGELOG.md](CHANGELOG.md)
 
 ## 许可与数据来源
