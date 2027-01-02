@@ -264,7 +264,7 @@ def main() -> int:
                     "trunc_rate_strip": abl["l2"]["truncation_rate_strip"],
                 }
             )
-        # Also save model-specific CSV/JSON using Codex's helper
+        # Also save model-specific CSV/JSON ablation outputs
         save_latex_ablation_outputs(
             abl,
             out_summary_dir / f"latex_ablation_{key}.csv",
